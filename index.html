@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salah Eddine Ahadaf – Data Scientist</title>
+  <meta name="description" content="Portfolio de Salah Eddine Ahadaf, ingénieur en Data Science et Ingénierie des Connaissances, basé à Rabat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #151821;
+      --muted: #5c6370;
+      --line: #dcdfe5;
+      --accent: #2b4bd6;
+      --c2: #e0793a;
+      --c3: #1f9d8a;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12141a;
+        --surface: #181b23;
+        --text: #eceef2;
+        --muted: #9ba1ad;
+        --line: #272b35;
+        --accent: #8ea2ff;
+        --c2: #f0a06b;
+        --c3: #4ec9b4;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 3.75rem; }
+    .brand { font-family: var(--display); font-weight: 700; text-decoration: none; font-size: 1.05rem; }
+    .topbar .tools { display: flex; align-items: center; gap: 1.75rem; }
+    .topbar nav { display: flex; gap: 1.75rem; font-size: .95rem; }
+    .topbar nav a { text-decoration: none; color: var(--muted); }
+    .topbar nav a:hover { color: var(--text); }
+
+    .lang {
+      display: inline-flex;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+    .lang span { padding: .1rem .65rem; border-radius: 999px; color: var(--muted); }
+    .lang[aria-checked="false"] .l-fr,
+    .lang[aria-checked="true"] .l-en { background: var(--text); color: var(--bg); }
+
+    .hero { padding: 5rem 0 6rem; }
+    .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.5rem;
+    }
+    .hero .lead { font-size: 1.25rem; max-width: 34rem; margin: 0 0 2rem; color: var(--muted); }
+    .hero .lead strong { color: var(--text); font-weight: 600; }
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.3rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: .98rem;
+      text-decoration: none;
+      border: 1px solid var(--text);
+    }
+    .btn.primary { background: var(--text); color: var(--bg); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.ghost:hover { background: var(--surface); }
+    .hero svg { width: 100%; height: auto; display: block; }
+
+    section { padding: 5rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: var(--display); font-weight: 700; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 2.5rem; }
+    h3 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.3; margin: 0 0 .5rem; }
+
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .about p { margin: 0 0 1.1rem; max-width: 34rem; }
+    .facts { margin: 0; display: grid; gap: 1.25rem; align-content: start; }
+    .facts dt { color: var(--muted); font-size: .9rem; margin-bottom: .1rem; }
+    .facts dd { margin: 0; font-weight: 500; }
+
+    .featured {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .featured .meta { color: var(--muted); font-size: .92rem; margin: 0 0 .75rem; }
+    .featured h3 { font-size: 1.6rem; }
+    .featured p { max-width: 46rem; margin: 0 0 1rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .project { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; display: flex; flex-direction: column; }
+    .project p { margin: 0 0 1rem; font-size: 1rem; flex-grow: 1; }
+    .stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .stack li { font-size: .82rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .5rem; }
+
+    .timeline { list-style: none; padding: 0; margin: 0; }
+    .timeline li { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .timeline li:first-child { border-top: 0; padding-top: 0; }
+    .timeline .when { color: var(--muted); font-size: .95rem; }
+    .timeline .org { color: var(--muted); margin: 0 0 .5rem; font-size: .98rem; }
+    .timeline p { margin: 0; max-width: 42rem; }
+    .subhead { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--muted); margin: 3.5rem 0 1.5rem; }
+
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .skills h3 { font-size: 1rem; color: var(--muted); font-family: var(--body); font-weight: 600; margin-bottom: .75rem; }
+    .skills ul { list-style: none; margin: 0; padding: 0; }
+    .skills li { padding: .2rem 0; }
+    .langs { margin-top: 3rem; display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .langs div span { display: block; color: var(--muted); font-size: .9rem; }
+
+    .contact .mail {
+      display: inline-block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 4.5vw, 2.6rem);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 2rem;
+      word-break: break-all;
+    }
+    .contact .mail:hover { color: var(--accent); }
+    .contact ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+    .contact ul a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    .contact ul a:hover { border-color: var(--text); }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .92rem; }
+
+    @media (max-width: 860px) {
+      .hero { padding: 3rem 0 4rem; }
+      .hero .wrap, .about { grid-template-columns: 1fr; }
+      .hero svg { max-width: 22rem; }
+      .grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr 1fr; }
+      .timeline li { grid-template-columns: 1fr; gap: .25rem; }
+    }
+    @media (max-width: 520px) {
+      html { scroll-padding-top: 6.5rem; }
+      .topbar .wrap { height: auto; flex-wrap: wrap; gap: .4rem 1rem; padding-top: .6rem; padding-bottom: .6rem; }
+      .topbar .tools { width: 100%; justify-content: space-between; gap: 1rem; }
+      .topbar nav { gap: 1rem; font-size: .88rem; }
+      section { padding: 3.5rem 0; }
+      .skills { grid-template-columns: 1fr; }
+      .featured { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a href="#accueil" class="brand">Salah Eddine Ahadaf</a>
+      <div class="tools">
+        <nav aria-label="Navigation principale" data-en-aria="Main navigation">
+          <a href="#projets" data-en="Projects">Projets</a>
+          <a href="#parcours" data-en="Background">Parcours</a>
+          <a href="#competences" data-en="Skills">Compétences</a>
+          <a href="#contact" data-en="Contact">Contact</a>
+        </nav>
+        <button type="button" id="lang-toggle" class="lang" role="switch" aria-checked="false" aria-label="Langue / Language">
+          <span class="l-fr">FR</span><span class="l-en">EN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero" id="accueil">
+      <div class="wrap">
+        <div>
+          <h1>Salah Eddine Ahadaf</h1>
+          <p class="lead" data-en="<strong>Junior data scientist</strong> based in Rabat. Engineering graduate of ESI, I work on machine learning, deep learning, computer vision, dashboards and data pipelines."><strong>Data scientist junior</strong> basé à Rabat. Ingénieur diplômé de l’ESI, je travaille sur le machine learning, deep learning, computer vision, les dashboards et les pipelines de données.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projets" data-en="View my projects">Voir mes projets</a>
+            <a class="btn ghost" href="#contact" data-en="Contact me">Me contacter</a>
+          </div>
+        </div>
+        <svg viewBox="0 0 400 400" role="img" aria-label="Nuage de points regroupés en trois clusters" data-en-aria="Scatter plot grouped into three clusters">
+          <g fill="none" stroke="var(--line)" stroke-width="1.5">
+            <circle cx="112" cy="122" r="62"/>
+            <circle cx="283" cy="150" r="64"/>
+            <circle cx="190" cy="288" r="66"/>
+          </g>
+          <g fill="var(--accent)">
+            <circle cx="95" cy="105" r="6"/><circle cx="120" cy="95" r="6"/><circle cx="135" cy="125" r="6"/><circle cx="100" cy="140" r="6"/>
+            <circle cx="115" cy="118" r="6"/><circle cx="85" cy="125" r="6"/><circle cx="140" cy="100" r="6"/><circle cx="125" cy="150" r="6"/>
+          </g>
+          <g fill="var(--c2)">
+            <circle cx="265" cy="135" r="6"/><circle cx="290" cy="120" r="6"/><circle cx="300" cy="155" r="6"/><circle cx="275" cy="170" r="6"/>
+            <circle cx="255" cy="155" r="6"/><circle cx="310" cy="135" r="6"/><circle cx="285" cy="145" r="6"/><circle cx="295" cy="182" r="6"/>
+          </g>
+          <g fill="var(--c3)">
+            <circle cx="170" cy="280" r="6"/><circle cx="200" cy="300" r="6"/><circle cx="215" cy="270" r="6"/><circle cx="185" cy="318" r="6"/>
+            <circle cx="160" cy="305" r="6"/><circle cx="205" cy="285" r="6"/><circle cx="225" cy="312" r="6"/><circle cx="190" cy="262" r="6"/>
+          </g>
+          <g fill="var(--muted)" opacity=".6">
+            <circle cx="40" cy="250" r="4"/><circle cx="350" cy="290" r="4"/><circle cx="200" cy="60" r="4"/><circle cx="360" cy="60" r="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <section id="apropos">
+      <div class="wrap about">
+        <div>
+          <h2 data-en="About">À propos</h2>
+          <p data-en="Engineering graduate of the School of Information Science (ESI), specializing in Knowledge Engineering and Data Science. My training covers Big Data, machine learning, deep learning, NLP and knowledge engineering.">Ingénieur diplômé de l’École de Science de l’Information (ESI), spécialité Ingénierie des Connaissances et Science des Données. Ma formation couvre le Big Data, machine learning, deep learning, NLP et l’ingénierie des connaissances.</p>
+          <p data-en="I completed my final-year project at Attijariwafa Bank on a geospatial decision-support platform, after internships at the Haut Commissariat aux Anciens Résistants and the Ministry of Economy and Finance. Alongside, I build personal projects around RAG, Machine Learning, Deep Learning, Computer Vision and AI Workflows/Agents.">J’ai réalisé mon projet de fin d’études chez Attijariwafa Bank sur une plateforme géospatiale d’aide à la décision, après des stages au Haut Commissariat aux Anciens Résistants et au Ministère de l’Économie et des Finances. En parallèle, je construis des projets personnels autour du RAG, Machine Learning, Deep Learning, Computer Vision et AI Workflows/Agents.</p>
+        </div>
+        <dl class="facts">
+          <div><dt data-en="Location">Localisation</dt><dd data-en="Hay Riad, Rabat, Morocco">Hay Riad, Rabat, Maroc</dd></div>
+          <div><dt data-en="Education">Formation</dt><dd data-en="Engineering degree, ESI (2023 – 2026)">Cycle ingénieur, ESI (2023 – 2026)</dd></div>
+          <div><dt data-en="Latest experience">Dernière expérience</dt><dd data-en="Final-year project at Attijariwafa Bank, Casablanca">PFE chez Attijariwafa Bank, Casablanca</dd></div>
+          <div><dt data-en="Languages">Langues</dt><dd data-en="Arabic, French, English">Arabe, français, anglais</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="wrap">
+        <h2 data-en="Projects">Projets</h2>
+
+        <article class="featured">
+          <p class="meta" data-en="Final-year project · Attijariwafa Bank · January – July 2026">Projet de fin d’études · Attijariwafa Bank · janvier – juillet 2026</p>
+          <h3 data-en="Geospatial decision-support platform for the branch network">Plateforme géospatiale d’aide à la décision pour le réseau d’agences</h3>
+          <p data-en="Platform for optimizing the bank branch network. It relies on a multidimensional scoring pipeline (POI and demographic data), a benchmark of clustering and regression models, and site recommendation by cosine similarity. Everything is presented in an interactive dashboard.">Plateforme d’optimisation du réseau d’agences bancaires. Elle repose sur un pipeline de scoring multidimensionnel (données POI et démographiques), un benchmarking de modèles de clustering et de régression, et une recommandation de sites par similarité cosinus. Le tout est présenté dans un dashboard interactif.</p>
+          <ul class="stack">
+            <li>Streamlit</li><li>Folium</li><li>Plotly</li><li>Clustering</li><li data-en="Regression">Régression</li><li data-en="Cosine similarity">Similarité cosinus</li>
+          </ul>
+        </article>
+
+        <div class="grid">
+          <article class="project">
+            <h3 data-en="RAG system">Système RAG</h3>
+            <p data-en="Resilient RAG pipeline orchestrated with Inngest and FastAPI: parsing and semantic chunking, batch vectorization, vector indexing and contextual answer generation.">Pipeline RAG résilient orchestré avec Inngest et FastAPI : parsing et chunking sémantique, vectorisation par batch, indexation vectorielle et génération de réponses contextuelles.</p>
+            <ul class="stack"><li>Inngest</li><li>FastAPI</li><li>LlamaIndex</li><li>Gemini Embeddings</li><li>Qdrant</li><li>Gemini LLM</li></ul>
+          </article>
+
+          <article class="project">
+            <h3 data-en="Text-to-SQL AI agent">Agent IA Text-to-SQL</h3>
+            <p data-en="AI assistant that answers business questions asked in plain language: it explores the MySQL database by itself, finds the relevant figures and delivers a clear answer.">Assistant IA qui répond aux questions business posées en langage courant : il explore lui-même la base de données MySQL, trouve les chiffres pertinents et livre une réponse claire.</p>
+            <ul class="stack"><li>Text-to-SQL</li><li>MySQL</li></ul>
+          </article>
+
+          <article class="project">
+            <h3 data-en="HR data warehouse and performance dashboard">Datawarehouse RH et dashboard de performance</h3>
+            <p data-en="HR data warehouse fed through Apache NiFi, with a snowflake schema for employee data (scores, KPIs, evaluations) and a dashboard tracking individual and organizational performance.">Datawarehouse RH alimenté via Apache NiFi, avec une modélisation en flocon de neige des données collaborateurs (scores, KPIs, évaluations) et un dashboard de suivi de la performance individuelle et organisationnelle.</p>
+            <ul class="stack"><li>SQL Server</li><li>Apache NiFi</li><li data-en="Snowflake schema">Modèle en flocon</li><li>Tableau</li></ul>
+          </article>
+
+          <article class="project">
+            <h3 data-en="Cloud Service – AFCON Morocco 2026">Service Cloud – CAN Maroc 2026</h3>
+            <p data-en="Booking platform on a multi-cloud architecture: scalable infrastructure, booking API and data security.">Plateforme de réservation sur architecture multi-cloud : infrastructure scalable, API de réservation et sécurisation des données.</p>
+            <ul class="stack"><li>Google Cloud</li><li>Alibaba Cloud</li><li>Azure</li><li>API</li></ul>
+          </article>
+
+          <article class="project">
+            <h3>Mail Tracker</h3>
+            <p data-en="Personal cloud tool that tracks when sent emails are read: real-time notifications and read history per recipient.">Outil cloud personnel de suivi de lecture des e-mails envoyés : notifications en temps réel, historique de consultation par destinataire.</p>
+            <ul class="stack"><li data-en="Telegram bot">Bot Telegram</li><li>PythonAnywhere</li></ul>
+          </article>
+
+          <article class="project">
+            <h3>NutriTrack</h3>
+            <p data-en="Java calorie-tracking application with personalized nutrition recommendations.">Application Java de suivi des calories avec recommandations nutritionnelles personnalisées.</p>
+            <ul class="stack"><li>Java</li></ul>
+          </article>
+
+          <article class="project">
+            <h3 data-en="Wikipedia article classification">Classification d’articles Wikipédia</h3>
+            <p data-en="Classification of articles by topic using NLP methods.">Classification d’articles par thème avec des méthodes de NLP.</p>
+            <ul class="stack"><li>NLP</li><li>Naive Bayes</li><li>SVM</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <div class="wrap">
+        <h2 data-en="Background">Parcours</h2>
+        <ul class="timeline">
+          <li>
+            <div class="when" data-en="Jan – Jul 2026">Janv. – juil. 2026</div>
+            <div>
+              <h3 data-en="Final-year project, Data Scientist">Projet de fin d’études, Data Scientist</h3>
+              <p class="org">Attijariwafa Bank, Casablanca</p>
+              <p data-en="Geospatial decision-support platform for optimizing the bank branch network.">Plateforme géospatiale d’aide à la décision pour l’optimisation du réseau d’agences bancaires.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when" data-en="Jul – Sep 2025">Juil. – sept. 2025</div>
+            <div>
+              <h3 data-en="Data Analyst Intern">Stagiaire Data Analyst</h3>
+              <p class="org" data-en="High Commission for Former Resistance Fighters (HCAR), Rabat">Haut Commissariat aux Anciens Résistants (HCAR), Rabat</p>
+              <p data-en="Interactive dashboard built with Streamlit and MySQL to monitor, analyze and prevent abuse in requests.">Dashboard interactif avec Streamlit et MySQL pour la surveillance, l’analyse et la prévention des abus dans les demandes.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when" data-en="Jul – Aug 2024">Juil. – août 2024</div>
+            <div>
+              <h3 data-en="Data &amp; Analysis Intern">Stagiaire Data &amp; Analyse</h3>
+              <p class="org" data-en="Ministry of Economy and Finance, Rabat">Ministère de l’Économie et des Finances, Rabat</p>
+              <p data-en="Observation internship on data management and analysis practices in a central public administration.">Stage d’observation sur les pratiques de gestion et d’analyse de données dans une administration publique centrale.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="subhead" data-en="Education">Formation</p>
+        <ul class="timeline">
+          <li>
+            <div class="when">2023 – 2026</div>
+            <div>
+              <h3 data-en="Engineering degree in Data Science and Knowledge Engineering">Cycle ingénieur en Data Science and Knowledge Engineering</h3>
+              <p class="org" data-en="School of Information Science (ESI), Rabat">École de Science de l’Information (ESI), Rabat</p>
+              <p data-en="Big Data, Machine Learning, NLP, knowledge engineering.">Big Data, Machine Learning, NLP, ingénierie des connaissances.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2021 – 2023</div>
+            <div>
+              <h3 data-en="Preparatory classes (MP)">Classes préparatoires MP</h3>
+              <p class="org">Lycée Moulay Youssef, Rabat</p>
+              <p data-en="Mathematics, physics and engineering sciences.">Mathématiques, physique et sciences de l’ingénieur.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2021</div>
+            <div>
+              <h3 data-en="Baccalaureate, Mathematical Sciences A">Baccalauréat Sciences Mathématiques A</h3>
+              <p class="org" data-en="Morocco">Maroc</p>
+              <p data-en="Mention Bien (honors).">Mention Bien.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="wrap">
+        <h2 data-en="Skills">Compétences</h2>
+        <div class="skills">
+          <div>
+            <h3 data-en="Languages">Langages</h3>
+            <ul><li>Python</li><li>SQL</li><li>Java</li><li>C</li><li>React</li><li>Bash</li><li>GDScript</li><li>HTML / CSS / XML</li></ul>
+          </div>
+          <div>
+            <h3>Frameworks</h3>
+            <ul><li>Pandas</li><li>Scikit-learn</li><li>Tensor-flow</li><li>Matplotlib</li><li>NLTK</li><li>Streamlit</li><li>Flask</li><li>React</li></ul>
+          </div>
+          <div>
+            <h3 data-en="Tools">Outils</h3>
+            <ul><li>Git</li><li>Jupyter</li><li>VS Code</li><li>Apache NiFi</li><li>Talend</li><li>Tableau</li><li>Power BI</li></ul>
+          </div>
+          <div>
+            <h3 data-en="Systems">Systèmes</h3>
+            <ul><li>Kali Linux</li><li>Windows</li></ul>
+          </div>
+        </div>
+        <div class="langs">
+          <div data-en="<span>Arabic</span>Native language"><span>Arabe</span>Langue maternelle</div>
+          <div data-en="<span>French</span>Fluent"><span>Français</span>Courant</div>
+          <div data-en="<span>English</span>Fluent"><span>Anglais</span>Courant</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <a class="mail" href="mailto:salahahadaf20@gmail.com">salahahadaf20@gmail.com</a>
+        <ul>
+          <li><a href="tel:+212696758044">+212 696 758 044</a></li>
+          <li><a href="https://www.linkedin.com/in/ahadaf-salah-eddine-7b4376222/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/Aiden-Domochevski" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Salah Eddine Ahadaf</div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('lang-toggle');
+      var texts = document.querySelectorAll('[data-en]');
+      var arias = document.querySelectorAll('[data-en-aria]');
+      var desc = document.querySelector('meta[name="description"]');
+      var descFr = desc.getAttribute('content');
+      var descEn = 'Portfolio of Salah Eddine Ahadaf, Data Science and Knowledge Engineering engineer based in Rabat.';
+
+      texts.forEach(function (el) { el.setAttribute('data-fr', el.innerHTML); });
+      arias.forEach(function (el) { el.setAttribute('data-fr-aria', el.getAttribute('aria-label')); });
+
+      function setLang(lang) {
+        var en = lang === 'en';
+        texts.forEach(function (el) { el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-fr'); });
+        arias.forEach(function (el) { el.setAttribute('aria-label', en ? el.getAttribute('data-en-aria') : el.getAttribute('data-fr-aria')); });
+        desc.setAttribute('content', en ? descEn : descFr);
+        document.documentElement.lang = en ? 'en' : 'fr';
+        btn.setAttribute('aria-checked', en ? 'true' : 'false');
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+
+      var saved = 'fr';
+      try { saved = localStorage.getItem('lang') === 'en' ? 'en' : 'fr'; } catch (e) {}
+      if (saved === 'en') setLang('en');
+
+      btn.addEventListener('click', function () {
+        setLang(btn.getAttribute('aria-checked') === 'true' ? 'fr' : 'en');
+      });
+    })();
+  </script>
+
+</body>
+</html>
